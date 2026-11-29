@@ -2,5 +2,29 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>pedorich-n/renovate-config"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the nixpkgs pin used to run nix-update as a branch digest",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/actions/nix-update/action\\.yaml$/"
+      ],
+      "matchStrings": [
+        "nixpkgs_rev:[\\s\\S]*?default: \"(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "currentValueTemplate": "nixpkgs-unstable",
+      "depNameTemplate": "nixpkgs",
+      "packageNameTemplate": "https://github.com/NixOS/nixpkgs",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Update the nixpkgs pin",
+      "matchDatasources": ["git-refs"],
+      "matchDepNames": ["nixpkgs"],
+      "schedule": ["* * 25 * *"]
+    }
   ]
 }
