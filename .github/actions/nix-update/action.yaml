@@ -9,6 +9,12 @@ inputs:
     description: A newline or comma-separated list of packages to update (e.g.
       "package1,package2")
     required: true
+  nixpkgs_rev:
+    description: >-
+      NixOS/nixpkgs revision providing nix-update (commit SHA or branch).
+      Leave empty to use the runner's registry nixpkgs.
+    required: false
+    default: "332be32d7d0c4a8958a51915e145e99171b16107"
 
 outputs:
   count:
@@ -27,11 +33,17 @@ runs:
       env:
         ARGS: ${{ inputs.args }}
         PACKAGES: ${{ inputs.packages }}
+        NIXPKGS_REV: ${{ inputs.nixpkgs_rev }}
       run: |
         export updated_packages_dir="/tmp/nix-updated-packages"
         mkdir -p "$updated_packages_dir"
 
-        nix shell nixpkgs#nix-update --command bash << 'SCRIPT'
+        nixpkgs_ref='nixpkgs'
+        if [ -n "${NIXPKGS_REV:-}" ]; then
+          nixpkgs_ref="github:NixOS/nixpkgs/${NIXPKGS_REV}"
+        fi
+
+        nix shell "${nixpkgs_ref}#nix-update" --command bash << 'SCRIPT'
           set -euo pipefail
 
           IFS=$'\n' readarray -t packages < <(printf '%s' "${PACKAGES//,/$'\n'}" | xargs -n1)
