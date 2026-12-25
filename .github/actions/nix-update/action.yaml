@@ -14,7 +14,7 @@ inputs:
       NixOS/nixpkgs revision providing nix-update (commit SHA or branch).
       Leave empty to use the runner's registry nixpkgs.
     required: false
-    default: "332be32d7d0c4a8958a51915e145e99171b16107"
+    default: "c6886d43ba48ee635b6fdd0959ce725b4d72efd2"
 
 outputs:
   count:
