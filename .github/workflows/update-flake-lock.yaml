@@ -38,7 +38,7 @@ jobs:
       - name: Get Github App info
         if: ${{ inputs.app_client_id != '' }}
         id: app_auth
-        uses: pedorich-n/github-workflows/.github/actions/app-token@b4823bebbaa5d8441b2272e4628e1544fc3bc710 # main
+        uses: pedorich-n/github-workflows/.github/actions/app-token@c1052eb166cba1aa922bd3e55aa88cdb3549ac0f # main
         with:
           client_id: ${{ inputs.app_client_id }}
           private_key: ${{ secrets.app_private_key }}
@@ -46,7 +46,7 @@ jobs:
           repositories: ${{ inputs.app_repositories }}
 
       - name: Setup job
-        uses: pedorich-n/github-workflows/.github/actions/setup-nix-job@b4823bebbaa5d8441b2272e4628e1544fc3bc710 # main
+        uses: pedorich-n/github-workflows/.github/actions/setup-nix-job@c1052eb166cba1aa922bd3e55aa88cdb3549ac0f # main
         with:
           nix_version: ${{ inputs.nix_version }}
           git_https_token: ${{ steps.app_auth.outputs.token }}
